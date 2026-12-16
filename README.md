@@ -1,31 +1,113 @@
 # VenusHQ
 
-**The digital headquarters of Venus Digital Solutions — imagined in Nairobi, built for everywhere.**
+**The digital headquarters of Venus Digital Solutions — a landmark virtual tower imagined in Nairobi, Kenya.**
 
-VenusHQ is the home of Venus: a connected digital headquarters where businesses access professional digital services, establish their virtual offices, meet their teams and collaborate from anywhere.
+VenusHQ is the central digital home where Venus's services, people, clients and virtual offices come together. The experience should feel like entering a real, world-class headquarters in Nairobi: first the city, then the tower, then the offices and people inside it.
 
-The vision brings the atmosphere of a modern Nairobi corporate building into a digital environment. Instead of treating every service as a separate destination, VenusHQ gives clients, teams and partners one recognizable place to work, meet and grow.
+> **One building. Every digital service. A workplace without borders.**
 
-## The Venus vision
+---
 
-Venus is conceived as a modern, premium Nairobi headquarters with a digital-first experience. Its virtual counterpart will let people enter a shared environment, move between workspaces and connect with the people and services they need.
+## The vision
 
-VenusHQ is intended to become:
+VenusHQ is imagined as a futuristic corporate skyscraper named **Venus**, located in a meticulously recreated, recognisable Nairobi city environment. It is the shared destination for Venus Digital Solutions and the virtual offices that businesses and teams will use.
 
-- **The home of Venus Digital Solutions** — one central identity for the company's digital services.
-- **A virtual office destination** — businesses and teams can have dedicated digital workspaces.
-- **A meeting and collaboration environment** — people can meet in shared virtual rooms, present work and communicate remotely.
-- **A service gateway** — clients can discover services, discuss requirements and engage Venus.
-- **A growing digital workplace** — a foundation that can expand as Venus introduces more services and experiences.
+This is not intended to be a conventional website with a 3D background. The building is the product's main navigation metaphor and the virtual workplace itself. Visitors should feel as though they are arriving at a real place, entering its lobby, moving through floors and stepping into active offices.
 
-## Digital services
+The experience should combine:
 
-Venus Digital Solutions brings together services across design, software, AI, infrastructure and digital growth.
+- A cinematic, animated 3D introduction to Nairobi.
+- A landmark glass-and-steel tower with a dramatic, futuristic silhouette.
+- A navigable virtual headquarters with a reception, floors, offices, boardrooms and collaboration spaces.
+- Private, branded virtual offices for businesses and teams.
+- Access to Venus Digital Solutions' professional digital services.
 
-| Service | What it covers |
+## Visual direction — the Venus Tower
+
+The primary architectural reference is **Avengers Tower**: a striking, premium, futuristic supertall skyscraper with a recognisable tapered profile, elegant glass façade, strong vertical lines and a distinctive illuminated crown.
+
+The Venus building should follow that visual direction very closely while becoming its own original Venus-branded landmark. Create original 3D geometry, materials, lighting and branding. Do not use Marvel logos, character likenesses, ripped film assets or unlicensed third-party models.
+
+The tower should feel:
+
+- Monumental and instantly recognisable in the Nairobi skyline.
+- High-end, modern, architectural and believable rather than cartoonish.
+- Built from reflective glass, dark metal, carefully controlled lighting and premium interior materials.
+- Alive, with subtle environmental animation, illuminated floors, moving lifts and activity visible through selected windows.
+- Designed as a real building that users can explore, not a static illustration.
+
+## The Nairobi arrival experience
+
+When someone opens the VenusHQ link, the first experience should be a cinematic animated view of **real Nairobi**.
+
+The intended sequence is:
+
+1. **City reveal** — begin with an atmospheric aerial view of Nairobi, with daylight, clouds, traffic and city movement.
+2. **Approach** — the camera travels through the city toward the Venus Tower.
+3. **Tower reveal** — the building becomes the visual centre of the experience, with its full height, façade and crown visible.
+4. **Arrival** — the camera moves toward the entrance and transitions into the building's reception or welcome environment.
+5. **Enter VenusHQ** — the visitor can explore, sign in, access services or enter an invited virtual office.
+
+The city must be recognisably Nairobi, not a generic futuristic city with a Nairobi label. Research and model the real urban context, skyline, roads, terrain and relevant landmarks accurately. Any landmark placement and building geometry must be verified rather than invented.
+
+Use professional 3D/animation workflows. Blender is a candidate for modelling, animation and asset preparation; a real-time web 3D engine can render the interactive experience in the browser. Choose the production pipeline after inspecting device performance, asset size and the existing project architecture. The opening animation should be cinematic but must have a graceful loading experience, a skip/enter option and a reduced-quality path for lower-powered devices.
+
+## What happens inside Venus
+
+VenusHQ is the central destination for the following spaces and experiences.
+
+### 1. Main reception and lobby
+
+- A premium, fully modelled entrance and reception.
+- Venus identity, welcome screen and clear navigation.
+- Visitor sign-in and invitation access.
+- A directory for services, floors, offices and meeting spaces.
+- A believable transition from the Nairobi exterior into the tower interior.
+
+### 2. Virtual offices
+
+Businesses and teams should be able to establish their own private or branded offices inside Venus.
+
+Planned capabilities:
+
+- Organisation accounts and branded office identities.
+- Dedicated office spaces and meeting rooms.
+- Invited members, guests and controlled access.
+- Customisable office layouts and furnishings.
+- Persistent team identity and presence.
+- A way to move between the public VenusHQ areas and a business's private workspace.
+
+### 3. Venus Rooms — meetings and collaboration
+
+Venus Rooms is the virtual meeting experience inside the Venus environment. Its first milestone is a polished shared boardroom, with the ability to expand into more rooms and floors.
+
+The experience should take inspiration from the interaction model in [H-Meet — Boardroom](https://h-meet.hcode.site/): people join through a link, enter the same room, take seats, communicate and view a shared presentation. Treat this as a product reference, not as a code or asset source.
+
+Planned meeting capabilities:
+
+- Create a meeting with a title, description, schedule and access settings.
+- Generate invitation links and meeting passwords or access codes.
+- Join as a guest or authenticated participant.
+- Customisable, human-like 3D avatars.
+- S synchronised participant presence, movement, seating and room interactions.
+- Real-time voice, microphone controls and speaking indicators.
+- Host controls, waiting lobby, participant management and meeting security.
+- Shared PDFs, slide decks, images, videos and screen presentations.
+- Reactions and simple social interactions.
+- Responsive support for desktop, tablets and suitable mobile devices.
+
+The first boardroom should feel like a premium executive meeting room, not a game lobby. A round or oval conference table, comfortable seating, a presentation display, thoughtful lighting and clear sightlines are essential.
+
+### 4. Venus Digital Solutions service centre
+
+VenusHQ is also the home of the company's digital services. Visitors should be able to discover a service, understand what it includes, request a consultation or begin an engagement.
+
+The current service areas are:
+
+| Service | Scope |
 |---|---|
 | Website design & development | Business websites, landing pages and custom web experiences |
-| Web applications & dashboards | Custom platforms, portals, internal tools and business dashboards |
+| Web applications & dashboards | Platforms, portals, internal tools and business dashboards |
 | Mobile applications | Mobile product design and application development |
 | E-commerce & payments | Online stores, commerce workflows and payment integrations |
 | UI/UX design | User research, interface design and product experience |
@@ -36,42 +118,59 @@ Venus Digital Solutions brings together services across design, software, AI, in
 | Cybersecurity | Security reviews, protection and practical security solutions |
 | Networking & IT support | Network setup, technical support and IT services |
 
-Service packages, prices and availability should be managed through Venus's service catalogue rather than duplicated in application code or documentation.
+Service packages, prices, billing periods and availability must come from the Venus service catalogue. Do not invent prices or maintain a second hardcoded catalogue in VenusHQ.
 
-## Virtual offices
+## Experience principles
 
-Virtual offices are a central part of the VenusHQ experience.
+1. **A real sense of place** — the Nairobi setting and Venus Tower should feel coherent and believable.
+2. **Cinematic, not obstructive** — the opening animation should impress without trapping visitors behind a long loading screen.
+3. **Interactive, not decorative** — 3D spaces should support navigation, presence, meetings and useful work.
+4. **Professional first** — visual quality should suit real businesses and executive collaboration.
+5. **One Venus identity** — services, offices, rooms and user journeys should feel like parts of the same organisation.
+6. **Privacy by design** — private offices, meetings, invitations and organisation data must be properly isolated and access-controlled.
+7. **Performance for real devices** — progressive loading, optimised 3D assets, level of detail and adaptive quality are essential.
+8. **Honest delivery** — distinguish working functionality from concepts, prototypes and planned features.
 
-The long-term vision is a navigable, shared 3D workplace inspired by a premium Nairobi corporate building. Businesses and teams will be able to enter their own branded spaces, welcome colleagues and guests, and collaborate without being in the same physical location.
+## Suggested experience architecture
 
-Planned capabilities include:
+These are starting points for technical investigation, not mandatory implementation decisions:
 
-- Dedicated business and team office spaces.
-- Meeting rooms with invitations and controlled access.
-- Customizable human-like avatars and presence.
-- Real-time voice conversations and meeting controls.
-- Shared presentations and document viewing.
-- Host, participant and workspace administration.
-- A consistent experience across desktop and supported mobile devices.
+- **Web experience:** React, TypeScript and the existing Venus-compatible frontend conventions, if appropriate after repository inspection.
+- **Real-time 3D:** Three.js / React Three Fiber or another suitable browser 3D engine.
+- **3D production:** Blender for original modelling, rigging, animation and optimised GLB/glTF assets.
+- **Multiplayer meetings:** WebRTC with an SFU such as LiveKit, subject to a proper architecture and operational review.
+- **Application services:** Reuse appropriate Venus authentication, data, storage and service-catalogue systems only after inspecting their contracts and security boundaries.
+- **Asset delivery:** Optimised, versioned 3D assets with progressive loading and caching.
+- **Observability:** Monitor loading performance, rendering failures, meeting quality and service errors without collecting unnecessary personal data.
 
-The first experience should focus on a polished shared boardroom that works reliably for a small meeting group. Additional offices, floors and environments can grow from that foundation.
+Do not assume these technologies are already installed or configured. Inspect the actual repositories and connected services before selecting dependencies or changing architecture. Keep real-time media infrastructure separate from ordinary static website hosting where required.
 
-## Product principles
+## Delivery direction
 
-1. **One recognizable Venus identity** across services, offices and client experiences.
-2. **Professional by design** — polished, accessible and suitable for real businesses.
-3. **Real collaboration** — shared presence and useful interactions, not merely a 3D backdrop.
-4. **Security and privacy** — workspace isolation, controlled invitations and role-based access.
-5. **Performance for real devices** — progressive loading and adaptable quality for different connections and hardware.
-6. **Honest delivery** — distinguish implemented capabilities from planned concepts; never present mock functionality as production-ready.
+Build this as a staged product. Prove the core experience before expanding the building.
 
-## Project direction
+1. **Discovery and technical validation** — inspect the Venus ecosystem, define boundaries, verify the Nairobi visual references and test the 3D performance approach.
+2. **Nairobi and Venus exterior** — create the city scene, tower model, lighting and cinematic arrival.
+3. **Reception and navigation** — build the entrance, welcome flow and navigation into the building.
+4. **First virtual boardroom** — deliver one polished, usable shared room.
+5. **Real-time collaboration** — synchronised presence, avatars, voice and presentations.
+6. **Business virtual offices** — organisation spaces, branding, invitations and access control.
+7. **Service centre integration** — connect the service discovery and enquiry journeys to Venus Digital Solutions.
+8. **Expansion** — additional floors, offices, rooms, environments and business features.
 
-VenusHQ is the product and experience vision for the Venus digital headquarters. It is intended to evolve into the environment through which Venus's digital services and virtual-office offering are delivered.
+The first meaningful product milestone is not a huge city or a tower with many empty floors. It is a compelling Nairobi-to-Venus arrival that loads reliably, followed by one genuinely functional virtual office/boardroom.
 
-Implementation decisions, architecture, integrations, milestones and operational requirements will be documented as the project is researched and built. The README is the initial project brief, not a claim that the proposed features are already implemented.
+## Project boundaries
+
+- **VenusHQ is a distinct product experience** for the Venus digital headquarters.
+- It should integrate with Venus Digital Solutions where appropriate, without blindly replacing or rewriting the existing Venus Work application.
+- Inspect the existing Venus repositories, authentication, service catalogue, hosting and database architecture before proposing integrations.
+- Do not make production database, deployment, domain, billing or infrastructure changes without explicit approval.
+- Do not expose secrets or commit credentials.
+- Do not use unlicensed 3D models, textures, music, logos or other assets.
+- The README is the initial product brief. It does not claim that any of the described features have been built.
 
 ---
 
 **VenusHQ**  
-*One headquarters. Many possibilities. Connected from Nairobi to everywhere.*
+*One headquarters. Every digital service. A new way to work from Nairobi to everywhere.*
