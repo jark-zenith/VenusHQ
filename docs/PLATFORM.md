@@ -32,7 +32,7 @@ Security: scrypt passwords; random session tokens in httpOnly SameSite=Lax cooki
 
 ## Moving to Supabase later
 
-The tables in `server/db.mjs` map one-to-one to Postgres: `users` → Supabase Auth + `profiles(role, department, title, persona)`, `invites`, `enquiries` (+ the site's `quote_requests`), `enquiry_updates`, `announcements`, `billboards`, `settings`, `movies` (read `movie_shop_products` directly), `services` (read `service_catalog`), `assignments`, `locations`, `audit_log`. Put role checks in RLS policies mirroring `server/platform.mjs`. Keep the CEO bootstrap as a one-off SQL/admin script.
+The tables in `server/db.mjs` map one-to-one to Postgres: `users` → Supabase Auth + `profiles(role, department, title, persona)`, `invites`, `enquiries` (+ the site's `quote_requests`), `enquiry_updates`, `announcements`, `billboards`, `settings`, `movies` (read `movie_shop_products` directly), `services` (read `service_catalog`), `assignments`, `locations`, `audit_log`. Put role checks in RLS policies mirroring `server/platform.mjs`. Keep the CEO bootstrap as a one-off SQL/admin script. Full step-by-step guide: [SUPABASE_MIGRATION.md](SUPABASE_MIGRATION.md).
 
 ## Data
 

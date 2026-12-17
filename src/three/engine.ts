@@ -2,12 +2,13 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { Quality } from "../lib/prefs";
 
-export interface QualityProfile { pixelRatio: number; shadows: boolean; shadowSize: number; bloom: boolean; antialias: boolean; traffic: number; clouds: number; minBuildingArea: number; }
+export interface QualityProfile { pixelRatio: number; shadows: boolean; shadowSize: number; bloom: boolean; antialias: boolean; traffic: number; clouds: number; minBuildingArea: number; /** 0 = whole extract; otherwise only city within this many metres of the CBD/Upper Hill centre. */ cityRadius: number; lowPower: boolean; }
 export function qualityProfile(q: Quality): QualityProfile {
   const dpr = window.devicePixelRatio || 1;
-  if (q === "low") return { pixelRatio: Math.min(dpr, 1), shadows: false, shadowSize: 0, bloom: false, antialias: false, traffic: 350, clouds: 6, minBuildingArea: 140 };
-  if (q === "medium") return { pixelRatio: Math.min(dpr, 1.35), shadows: true, shadowSize: 1024, bloom: false, antialias: true, traffic: 1000, clouds: 12, minBuildingArea: 40 };
-  return { pixelRatio: Math.min(dpr, 2), shadows: true, shadowSize: 2048, bloom: true, antialias: true, traffic: 2000, clouds: 18, minBuildingArea: 0 };
+  // Low = MVP default, sized for 2 GB devices with shared graphics memory.
+  if (q === "low") return { pixelRatio: Math.min(dpr, 1) * 0.75, shadows: false, shadowSize: 0, bloom: false, antialias: false, traffic: 120, clouds: 0, minBuildingArea: 300, cityRadius: 2000, lowPower: true };
+  if (q === "medium") return { pixelRatio: Math.min(dpr, 1.35), shadows: true, shadowSize: 1024, bloom: false, antialias: true, traffic: 1000, clouds: 12, minBuildingArea: 40, cityRadius: 0, lowPower: false };
+  return { pixelRatio: Math.min(dpr, 2), shadows: true, shadowSize: 2048, bloom: true, antialias: true, traffic: 2000, clouds: 18, minBuildingArea: 0, cityRadius: 0, lowPower: false };
 }
 
 export type FrameFn = (dt: number, t: number) => void;
@@ -30,7 +31,7 @@ export class Stage {
 
   constructor(public container: HTMLElement, quality: Quality, fov = 50) {
     this.profile = qualityProfile(quality);
-    this.renderer = new THREE.WebGLRenderer({ antialias: this.profile.antialias, powerPreference: "high-performance", alpha: false });
+    this.renderer = new THREE.WebGLRenderer({ antialias: this.profile.antialias, powerPreference: this.profile.lowPower ? "low-power" : "high-performance", alpha: false });
     this.renderer.setPixelRatio(this.profile.pixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
