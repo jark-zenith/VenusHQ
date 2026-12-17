@@ -16,7 +16,8 @@
     "test": "node --test --test-reporter=spec \"server/**/*.test.mjs\"",
     "city:build": "node scripts/build-city.mjs",
     "ceo:bootstrap": "node scripts/ceo-bootstrap.mjs",
-    "movies:sync": "node scripts/movies-sync.mjs"
+    "movies:sync": "node scripts/movies-sync.mjs",
+    "db:export": "node scripts/export-sqlite.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

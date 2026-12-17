@@ -30,6 +30,24 @@ export function loadCity(onProgress?: (f: number) => void): Promise<CityData> {
   return cache;
 }
 
+/** Centre used for low-quality cropping: between the CBD and Upper Hill (Venus Tower). */
+export const CITY_CENTRE = { x: -300, z: 150 };
+/** Returns a lighter copy of the city for low-end devices: only what lies within `profile.cityRadius`
+ *  of the centre, and (for estimated-height buildings) only footprints of at least `minBuildingArea`. */
+export function cropCity(data: CityData, profile: QualityProfile): CityData {
+  if (!profile.cityRadius) return data;
+  const R = profile.cityRadius, near = (x: number, z: number) => Math.hypot(x - CITY_CENTRE.x, z - CITY_CENTRE.z) < R;
+  const anyNear = (p: number[]) => { for (let i = 0; i < p.length; i += 2) if (near(p[i], p[i + 1])) return true; return false; };
+  const area = (p: number[]) => { let a = 0; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) a += p[j] * p[i + 1] - p[i] * p[j + 1]; return Math.abs(a) / 2; };
+  return {
+    ...data,
+    buildings: data.buildings.filter((b) => near(b.p[0], b.p[1]) && (!b.e || b.n || b.h >= 30 || area(b.p) >= profile.minBuildingArea)),
+    roads: data.roads.filter((r) => anyNear(r.p)),
+    parks: data.parks.filter((r) => anyNear(r.p)),
+    landmarks: data.landmarks.filter((l) => near(l.x, l.z)),
+  };
+}
+
 const KICC = "Kenyatta International Convention Centre";
 const PARLIAMENT = "Kenya Parliament Buildings";
 const tmpA = new THREE.Vector2();
@@ -429,7 +447,7 @@ export function buildCity(data: CityData, profile: QualityProfile) {
   const lights = buildStreetLights(data, sprite);
   const clouds = buildClouds(profile.clouds);
   const stars = buildStars();
-  group.add(buildLandscape(), buildParks(data), roads, lines, buildings, buildKICC(data), buildTrees(data, profile.traffic > 500 ? 1400 : 500), traffic.heads, traffic.tails, traffic.bodies, lights.points, clouds.group, stars, buildRoofDetail(roofs), buildStreetTrees(data, profile.traffic > 500 ? 2600 : 900));
+  group.add(buildLandscape(), buildParks(data), roads, lines, buildings, buildKICC(data), buildTrees(data, profile.traffic > 500 ? 1400 : profile.cityRadius ? 180 : 500), traffic.heads, traffic.tails, traffic.bodies, lights.points, clouds.group, stars, buildRoofDetail(roofs), buildStreetTrees(data, profile.traffic > 500 ? 2600 : profile.cityRadius ? 300 : 900));
   const parliament = buildParliamentTower(data);
   group.add(parliament.group);
 

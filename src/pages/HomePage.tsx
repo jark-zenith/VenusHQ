@@ -5,7 +5,7 @@ import { useStage } from "../components/useStage";
 import { Fallback3D } from "../components/Fallback3D";
 import { Link, navigate } from "../lib/router";
 import { introSeen, markIntroSeen, prefersReducedMotion } from "../lib/prefs";
-import { loadCity, buildCity } from "../three/city/CityScene";
+import { loadCity, buildCity, cropCity } from "../three/city/CityScene";
 import { createVenusTower } from "../three/city/VenusTower";
 import { buildJourney, type Chapter } from "../three/city/cinematic";
 import { createOutdoorLighting, pickAtmosphereForNow, PRESETS, type Atmosphere } from "../three/atmosphere";
@@ -54,7 +54,8 @@ export default function HomePage() {
   const enter = () => { markIntroSeen(); setFade(true); setTimeout(() => navigate("/reception"), 650); };
 
   const { ref, error } = useStage(async (stage) => {
-    const [data] = await Promise.all([loadCity((f) => setProgress(f * 0.7)), loadSite().catch(() => {})]);
+    const [fullData] = await Promise.all([loadCity((f) => setProgress(f * 0.7)), loadSite().catch(() => {})]);
+    const data = cropCity(fullData, stage.profile); // low quality: lighter city for low-memory devices
     const s0 = siteRef.current;
     if (s0?.billboards.length) setBillboardMessages(s0.billboards.map((b) => ({ kicker: b.kind === "social" ? "FOLLOW" : b.kind === "website" ? "VISIT" : "VENUS DIGITAL SOLUTIONS", headline: b.title, sub: b.body.toUpperCase() })));
     setAttribution(data.attribution);

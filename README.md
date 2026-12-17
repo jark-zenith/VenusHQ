@@ -21,7 +21,7 @@ npm run ceo:bootstrap       # once: create the CEO (super-admin) account
 npm run dev                 # web: http://localhost:5173   API + realtime: http://localhost:8787
 ```
 
-Gemma (the AI receptionist) uses live AI when `ANTHROPIC_API_KEY` is set in `.env` (server only). Without a key she answers from a clearly labelled offline guide. The 3D defaults to **low graphics quality** for the MVP; users can raise it in the Graphics menu.
+Gemma (the AI receptionist) uses live AI when `ANTHROPIC_API_KEY` is set in `.env` (server only). Without a key she answers from a clearly labelled offline guide. The 3D defaults to **low graphics quality** for the MVP; users can raise it in the Graphics menu. Low is built for weak devices: it renders at 75% resolution with no shadows, bloom or clouds and asks for the low-power GPU. It shows only the city within 2 km of the centre, with small houses dropped and fewer trees and cars. That is about 1,900 buildings instead of about 4,400. If a device still runs out of graphics memory, the page shows a message with a reload option, and the rest of the site keeps working.
 
 Production-style (one process serves the built site, the API and the WebSockets):
 
@@ -40,6 +40,7 @@ NODE_ENV=production VENUSHQ_SECRET=$(openssl rand -hex 32) VENUSHQ_PUBLIC_URL=ht
 | `npm test` | Server tests: validation, credential hashing, token tampering/expiry, and a full HTTP + WebSocket meeting flow |
 | `npm run city:build` | Rebuild `public/city/nairobi.json` from the OpenStreetMap extracts in `data-src/` |
 | `npm run ceo:bootstrap` | Create the single CEO account (shell access only; `--reset-password` to recover) |
+| `npm run db:export` | Export the local SQLite data to CSV for a Supabase import (read-only) |
 | `npm run movies:sync` | Refresh the local Movie Shop snapshot from the Venus Work catalogue (read-only GET) |
 
 Camera, microphone and screen sharing only work in a **secure context**: `http://localhost`, or HTTPS anywhere else.
@@ -139,6 +140,21 @@ Server → client: `welcome {you, participants, started, presentation, inPerson,
 
 Audio and video travel peer-to-peer over WebRTC; the server only relays signalling. To scale past about 8 camera users per room, swap `src/meeting/rtc.ts` for an SFU client (LiveKit recommended) and mint SFU tokens in the `access` endpoint. See `docs/MEETINGS.md`.
 
+## Migrating the backend to Supabase
+
+VenusHQ is local-first: the Node server stores everything in SQLite (`data/venushq.db`). When you're ready for Supabase, follow **[docs/SUPABASE_MIGRATION.md](docs/SUPABASE_MIGRATION.md)**. In short:
+
+1. Create a **new, separate** Supabase project for VenusHQ. Don't reuse the production Venus Work project.
+2. Run the SQL in the guide to create the tables. They mirror `server/db.mjs` one-to-one. Then enable RLS with no policies, so the public anon key can't read anything.
+3. Run `npm run db:export`. This read-only step writes one CSV per table to `data/export/`. Import the CSVs in the order the guide gives.
+4. Set `DATABASE_URL` in the **server** `.env` and add the Postgres adapter in `server/db.mjs`: same helper names, `?` → `$n`, `await` on calls.
+5. Run the six verification checks. Rollback is simply unsetting `DATABASE_URL`.
+6. Optional follow-ups:
+   - Supabase Auth with a `profiles` table and RLS. Users reset their passwords once, because scrypt hashes can't be imported.
+   - Meetings in tables, plus Supabase Realtime for running several servers.
+
+The service-role key and the DB password stay server-only. Never put them in a `VITE_*` variable or commit them.
+
 ### Connecting accounts (optional, later)
 
 Meetings currently need no account: hosts are identified by their host key, and history is kept per device. To add accounts, reuse the Venus Supabase auth: verify the Supabase JWT in `POST /api/meetings`, store `owner_id` with the meeting, and list meetings per user. The meeting store (`server/store.mjs`) is a JSON file. Replace it with Postgres/Supabase tables (`meetings`, `attendance`, `files`) for multi-instance hosting. The realtime hub then also needs a shared pub/sub layer (Redis or Supabase Realtime) if you run more than one server process.
@@ -162,7 +178,8 @@ Meetings currently need no account: hosts are identified by their host key, and 
 - 🟡 Walkable city: WASD/Shift/drag/scroll and touch joystick, collision with real OSM footprints, plaza pavilions, interaction prompts, pedestrians, interactive billboards. Verified in software WebGL (low fps there); please try it on a real device.
 - 🟡 Deon Uber: **simulated** self-driving car that routes with A* over the OSM road network, driving on the left; call, board, choose a destination, get out. Verified call and approach; full rides tested logically only at low fps.
 - ✅ Fixed a WebGL context leak (support probe on every render) that could blank 3D views, including the earlier black meeting capture.
-- ⬜ Supabase migration (planned after you push to GitHub), email notifications, real payments (deliberately not activated).
+- ✅ Supabase migration guide (`docs/SUPABASE_MIGRATION.md`) and `npm run db:export`. The migration itself has not been run yet.
+- ⬜ Email notifications, real payments (deliberately not activated).
 
 ✅ done and tested · 🟡 done with a stated limitation · ⬜ not yet done (roadmap)
 
