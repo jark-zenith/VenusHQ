@@ -1,0 +1,8 @@
+[out:json][timeout:120];
+(
+  way["building"]["height"](-1.3250,36.7600,-1.2400,36.8700);
+  way["building"]["building:levels"~"^([89]|[1-9][0-9])$"](-1.3250,36.7600,-1.2400,36.8700);
+  nwr["name"~"Parliament|National Assembly|County Hall|City Hall",i](-1.2950,36.8150,-1.2830,36.8270);
+  way["building"](-1.2920,36.8180,-1.2870,36.8240);
+);
+out tags geom;

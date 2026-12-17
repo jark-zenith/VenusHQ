@@ -1,0 +1,186 @@
+{
+ "source": "venuswork.co.ke Supabase movie_shop_products (read-only GET, public key)",
+ "fetchedAt": "2026-12-17T12:23:51.053Z",
+ "note": "Browse-only snapshot. Titles are third-party works; no media files, posters or purchases are included.",
+ "items": [
+  {
+   "id": "f5419ccc-32e0-46f5-b60f-6b97389a0406",
+   "slug": "rise-of-the-guardians-2012",
+   "title": "Rise of the Guardians",
+   "type": "movie",
+   "year": 2012,
+   "synopsis": "A group of legendary protectors join forces to defend children’s hopes and dreams when a dark threat puts them at risk.",
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "runtime": 97,
+   "rating": "PG",
+   "trailerUrl": "https://www.youtube.com/watch?v=aPLiBxhoug0",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": true
+  },
+  {
+   "id": "d97ec644-d09d-45e7-be5e-f0025534b818",
+   "slug": "sonic-the-hedgehog-2020",
+   "title": "Sonic the Hedgehog",
+   "type": "movie",
+   "year": 2020,
+   "synopsis": "And when your time comes to be a hero you have to rise up and do it .",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Family"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=szby7ZHLnkA",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": true
+  },
+  {
+   "id": "270da21c-201a-41a3-8ebe-8a1610468e17",
+   "slug": "sonic-the-hedgehog-2-2022",
+   "title": "Sonic the Hedgehog 2",
+   "type": "movie",
+   "year": 2022,
+   "synopsis": "Sonic meets a new team to grow up with and keep the world safe . this will keep your kids indoors for a while",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=G5kzUpWAusI",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": true
+  },
+  {
+   "id": "1a67e7ba-e3c4-431f-81f1-c2b8e2f8c659",
+   "slug": "sonic-the-hedgehog-3-2024",
+   "title": "Sonic the Hedgehog 3",
+   "type": "movie",
+   "year": 2024,
+   "synopsis": "",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=qSu6i2iFMO0",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": false
+  },
+  {
+   "id": "3c3d35d1-807d-4c71-b33d-d9e4c58dfbb1",
+   "slug": "spider-man-brand-new-day-2026",
+   "title": "Spider-Man: Brand New Day",
+   "type": "movie",
+   "year": 2026,
+   "synopsis": "When you become a man and realize its time to change who you really are.",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://spidermanbrandnewday.movie/trailer/",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": false,
+   "rightsConfirmed": true
+  },
+  {
+   "id": "f2633462-3fdc-4b02-90b9-104f8adf037c",
+   "slug": "spider-man-far-from-home-2019",
+   "title": "Spider-Man: Far From Home",
+   "type": "movie",
+   "year": 2019,
+   "synopsis": "",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=Nt9L1jCKGnE",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": false
+  },
+  {
+   "id": "3e8d35f4-7f17-43f5-95c2-ec1fdd2a3a20",
+   "slug": "spider-man-homecoming-2017",
+   "title": "Spider-Man: Homecoming",
+   "type": "movie",
+   "year": 2017,
+   "synopsis": "",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=lCkVr1n1eCA",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": false
+  },
+  {
+   "id": "0d75ba8d-5dcb-415b-8fc1-c346e449be97",
+   "slug": "spider-man-no-way-home-2021",
+   "title": "Spider-Man: No Way Home",
+   "type": "movie",
+   "year": 2021,
+   "synopsis": "",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": false
+  },
+  {
+   "id": "7bf17fe3-73b3-44d8-96d9-ac8f25ff33b8",
+   "slug": "the-adam-project-2022",
+   "title": "The Adam Project",
+   "type": "movie",
+   "year": 2022,
+   "synopsis": "",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ],
+   "runtime": null,
+   "rating": null,
+   "trailerUrl": "https://www.youtube.com/watch?v=IE8HIsIrq4o",
+   "priceKes": 30,
+   "episodes": null,
+   "testOnly": true,
+   "rightsConfirmed": false
+  }
+ ]
+}

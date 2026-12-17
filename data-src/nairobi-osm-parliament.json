@@ -1,0 +1,89 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-16T19:07:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 3224460,
+  "bounds": {
+    "minlat": -1.2906704,
+    "minlon": 36.8195896,
+    "maxlat": -1.2893779,
+    "maxlon": 36.8204492
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 77397161,
+      "role": "outer",
+      "geometry": [
+         { "lat": -1.2893779, "lon": 36.8202731 },
+         { "lat": -1.2895171, "lon": 36.8199826 },
+         { "lat": -1.2896074, "lon": 36.8200310 },
+         { "lat": -1.2896263, "lon": 36.8199918 },
+         { "lat": -1.2897665, "lon": 36.8200592 },
+         { "lat": -1.2898022, "lon": 36.8199849 },
+         { "lat": -1.2898685, "lon": 36.8200168 },
+         { "lat": -1.2898354, "lon": 36.8199809 },
+         { "lat": -1.2898197, "lon": 36.8199529 },
+         { "lat": -1.2898187, "lon": 36.8199240 },
+         { "lat": -1.2898371, "lon": 36.8198905 },
+         { "lat": -1.2898722, "lon": 36.8198788 },
+         { "lat": -1.2898990, "lon": 36.8198877 },
+         { "lat": -1.2898990, "lon": 36.8198410 },
+         { "lat": -1.2898920, "lon": 36.8197630 },
+         { "lat": -1.2898750, "lon": 36.8196850 },
+         { "lat": -1.2898470, "lon": 36.8196392 },
+         { "lat": -1.2899278, "lon": 36.8195896 },
+         { "lat": -1.2899515, "lon": 36.8196397 },
+         { "lat": -1.2899756, "lon": 36.8197120 },
+         { "lat": -1.2899827, "lon": 36.8197786 },
+         { "lat": -1.2900563, "lon": 36.8196263 },
+         { "lat": -1.2905504, "lon": 36.8198637 },
+         { "lat": -1.2904172, "lon": 36.8201295 },
+         { "lat": -1.2906704, "lon": 36.8202507 },
+         { "lat": -1.2905755, "lon": 36.8204492 },
+         { "lat": -1.2899709, "lon": 36.8201564 },
+         { "lat": -1.2898656, "lon": 36.8203541 },
+         { "lat": -1.2898055, "lon": 36.8203253 },
+         { "lat": -1.2898188, "lon": 36.8202966 },
+         { "lat": -1.2895717, "lon": 36.8201720 },
+         { "lat": -1.2894983, "lon": 36.8203270 },
+         { "lat": -1.2893779, "lon": 36.8202731 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 239073971,
+      "role": "inner",
+      "geometry": [
+         { "lat": -1.2901262, "lon": 36.8197397 },
+         { "lat": -1.2900067, "lon": 36.8199913 },
+         { "lat": -1.2902980, "lon": 36.8201296 },
+         { "lat": -1.2904175, "lon": 36.8198781 },
+         { "lat": -1.2901262, "lon": 36.8197397 }
+      ]
+    }
+  ],
+  "tags": {
+    "addr:city": "Nairobi",
+    "addr:street": "Parliament Road",
+    "building": "government",
+    "building:colour": "#bf9b7e",
+    "building:levels": "4",
+    "government": "legislative",
+    "name": "Kenya Parliament Buildings",
+    "roof:colour": "grey",
+    "type": "multipolygon",
+    "wikidata": "Q110579137",
+    "wikipedia": "en:Parliament Buildings (Kenya)"
+  }
+}
+
+  ]
+}

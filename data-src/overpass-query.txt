@@ -1,0 +1,10 @@
+[out:json][timeout:120];
+(
+  way["building"](-1.3050,36.8050,-1.2760,36.8350);
+  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|motorway_link|trunk_link|primary_link)$"](-1.3150,36.7950,-1.2650,36.8450);
+  way["leisure"~"^(park|garden)$"](-1.3050,36.8050,-1.2760,36.8350);
+  way["landuse"~"^(grass|recreation_ground)$"](-1.3050,36.8050,-1.2760,36.8350);
+  way["natural"="water"](-1.3050,36.8050,-1.2760,36.8350);
+  relation["leisure"="park"](-1.3050,36.8050,-1.2760,36.8350);
+);
+out tags geom;
