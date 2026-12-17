@@ -26,6 +26,8 @@ export class Stage {
   private composer: { render: () => void; setSize: (w: number, h: number) => void; dispose?: () => void } | null = null;
   private visible = true;
   private lost = false;
+  /** Set by dispose(): our own forceContextLoss() must not be reported as a GPU failure. */
+  private disposed = false;
   /** Called if the browser drops the WebGL context (e.g. low GPU memory on mobile). */
   onContextLost: () => void = () => {};
 
@@ -41,7 +43,7 @@ export class Stage {
     this.renderer.domElement.style.display = "block";
     this.renderer.domElement.style.touchAction = "none";
     container.appendChild(this.renderer.domElement);
-    this.renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; this.onContextLost(); });
+    this.renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; if (!this.disposed) this.onContextLost(); });
     this.camera = new THREE.PerspectiveCamera(fov, 1, 0.5, 60000);
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -94,6 +96,8 @@ export class Stage {
   };
 
   dispose() {
+    this.disposed = true;
+    this.onContextLost = () => {};
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     document.removeEventListener("visibilitychange", this.onVis);
