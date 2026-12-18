@@ -287,18 +287,29 @@ export function createWalker(camera: THREE.PerspectiveCamera, dom: HTMLElement, 
   let yaw = o.startYaw, pitch = 0.16, dist = 6.5, heading = o.startYaw;
   const keys = new Set<string>();
   let joy = { x: 0, y: 0 }, runToggle = false, enabled = true;
+  // Camera views: close third-person, wide street view, and an aerial overview of the player.
+  const VIEWS = [{ dist: 6.5, pitch: 0.16 }, { dist: 30, pitch: 0.45 }, { dist: 260, pitch: 1.3 }];
+  let view = 0, jumpV = 0, waveT = 0;
+  const setView = (v: number) => { view = ((v % VIEWS.length) + VIEWS.length) % VIEWS.length; dist = VIEWS[view].dist; pitch = VIEWS[view].pitch; };
+  const zoom = (f: number) => { dist = Math.min(400, Math.max(3, dist * f)); if (dist > 120) pitch = Math.max(pitch, 0.9); };
 
   const onKey = (e: KeyboardEvent, down: boolean) => {
     if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;
     const k = e.key.toLowerCase();
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)) { if (down) keys.add(k); else keys.delete(k); if (k.startsWith("arrow")) e.preventDefault(); }
+    if (!down || !enabled || e.repeat) return;
+    if (k === "v") setView(view + 1);
+    else if (k === "=" || k === "+") zoom(0.8);
+    else if (k === "-") zoom(1.25);
+    else if (k === " " && pos.y <= 0.001) { jumpV = 4.2; e.preventDefault(); }
+    else if (k === "g") waveT = 2.5;
   };
   const kd = (e: KeyboardEvent) => onKey(e, true), ku = (e: KeyboardEvent) => onKey(e, false);
   let drag: { id: number; x: number; y: number } | null = null;
   const pd = (e: PointerEvent) => { if (e.pointerType === "touch" && e.clientX < dom.clientWidth * 0.4) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; };
-  const pm = (e: PointerEvent) => { if (!drag || drag.id !== e.pointerId) return; yaw -= (e.clientX - drag.x) * 0.005; pitch = Math.min(1.2, Math.max(-0.05, pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; };
+  const pm = (e: PointerEvent) => { if (!drag || drag.id !== e.pointerId) return; yaw -= (e.clientX - drag.x) * 0.005; pitch = Math.min(1.45, Math.max(-0.05, pitch + (e.clientY - drag.y) * 0.004)); drag.x = e.clientX; drag.y = e.clientY; };
   const pu = (e: PointerEvent) => { if (drag?.id === e.pointerId) drag = null; };
-  const wh = (e: WheelEvent) => { dist = Math.min(40, Math.max(3, dist * (1 + Math.sign(e.deltaY) * 0.1))); e.preventDefault(); };
+  const wh = (e: WheelEvent) => { zoom(1 + Math.sign(e.deltaY) * 0.12); e.preventDefault(); };
   window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
   dom.addEventListener("pointerdown", pd); window.addEventListener("pointermove", pm); window.addEventListener("pointerup", pu);
   dom.addEventListener("wheel", wh, { passive: false });
@@ -332,6 +343,8 @@ export function createWalker(camera: THREE.PerspectiveCamera, dom: HTMLElement, 
       else if (!o.collision.blocked(pos.x, nz)) pos.z = nz;
       else speedNow *= 0.5;
     }
+    if (jumpV !== 0 || pos.y > 0) { jumpV -= 12 * dt; pos.y = Math.max(0, pos.y + jumpV * dt); if (pos.y === 0) jumpV = 0; }
+    if (waveT > 0) { waveT -= dt; player.setHand(waveT > 0); }
     player.group.position.copy(pos);
     player.group.rotation.y = heading;
     player.setGait(speedNow / 3.6);
@@ -352,6 +365,10 @@ export function createWalker(camera: THREE.PerspectiveCamera, dom: HTMLElement, 
     update,
     get speed() { return speedNow; },
     get yaw() { return yaw; },
+    get view() { return view; },
+    setView, zoom,
+    jump() { if (pos.y <= 0.001) jumpV = 4.2; },
+    wave() { waveT = 2.5; },
     setJoystick(x: number, y: number) { joy = { x, y }; },
     setRun(v: boolean) { runToggle = v; },
     setEnabled(v: boolean) { enabled = v; if (!v) keys.clear(); },

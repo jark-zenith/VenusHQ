@@ -6,7 +6,7 @@ import { createApp } from "./index.mjs";
 process.env.ANTHROPIC_API_KEY = "";
 
 async function boot() {
-  const app = createApp({ persist: false, secret: "x".repeat(40), publicUrl: "http://localhost:5173", dataDir: "/tmp/venushq-test-" + process.pid });
+  const app = createApp({ persist: false, secret: "x".repeat(40), publicUrl: "http://localhost:5173", dataDir: "/tmp/venushq-test-" + process.pid, databaseUrl: process.env.VENUSHQ_TEST_DATABASE_URL });
   await new Promise((r) => app.server.listen(0, r));
   const base = `http://127.0.0.1:${app.server.address().port}`;
   const jar = {};

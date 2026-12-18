@@ -142,6 +142,8 @@ Audio and video travel peer-to-peer over WebRTC; the server only relays signalli
 
 ## Migrating the backend to Supabase
 
+> **Status:** the Postgres backend is implemented (`server/pg/`). Set `DATABASE_URL` in the server `.env` to use it. Project status and next steps: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
+
 VenusHQ is local-first: the Node server stores everything in SQLite (`data/venushq.db`). When you're ready for Supabase, follow **[docs/SUPABASE_MIGRATION.md](docs/SUPABASE_MIGRATION.md)**. In short:
 
 1. Create a **new, separate** Supabase project for VenusHQ. Don't reuse the production Venus Work project.

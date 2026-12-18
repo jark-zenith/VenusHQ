@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { facadeMaterial } from "./facade";
+import { buildDistricts } from "./districts";
 import type { QualityProfile } from "../engine";
 
 export interface CityData {
@@ -68,6 +69,12 @@ function buildBuildings(data: CityData, profile: QualityProfile, venus: THREE.Ve
     const ccw = area > 0;
     let h = b.h;
     if (b.n === KICC) h = 14; // podium only; the tower is modelled separately
+    if (!b.n && h >= 20) {
+      // Concept skyline: unnamed mid/high-rises grow, most of all in the CBD and Upper Hill.
+      const core = Math.hypot(b.p[0] + 150, b.p[1] + 400) < 900 || Math.hypot(b.p[0] + 1000, b.p[1] - 500) < 800;
+      const r = Math.abs(Math.sin(b.p[0] * 12.9898 + b.p[1] * 78.233) * 43758.5) % 1;
+      h *= core ? 1.6 + r * 1.8 : 1.25 + r * 0.4;
+    }
     const tall = h >= 45 && b.n !== PARLIAMENT;
     ({ pos, nrm, col, seed, idx } = tall ? high : low);
     const s = (b.p[0] * 0.013 + b.p[1] * 0.007) % 1;
@@ -170,14 +177,21 @@ function ribbon(points: THREE.Vector2[], width: number, y: number, pos: number[]
 function buildRoads(data: CityData) {
   const pos: number[] = [], idx: number[] = [];
   const lpos: number[] = [], lidx: number[] = [];
+  const col: number[] = [];
+  const paint = (c: THREE.Color) => { while (col.length < pos.length) col.push(c.r, c.g, c.b); };
+  const ASPHALT: Record<string, THREE.Color> = { motorway: new THREE.Color("#26272b"), trunk: new THREE.Color("#2a2b2f"), primary: new THREE.Color("#2f3034") };
+  const MINOR = new THREE.Color("#45464a"), MID = new THREE.Color("#38393d"), PAVEMENT = new THREE.Color("#a39e94");
   for (const r of data.roads) {
     const pts: THREE.Vector2[] = []; for (let i = 0; i < r.p.length; i += 2) pts.push(new THREE.Vector2(r.p[i], r.p[i + 1]));
+    // Pavements (footpaths) either side of every road except motorways: a lighter strip under the carriageway.
+    if (r.k !== "motorway") { ribbon(pts, r.w + 5, 0.15, pos, idx); paint(PAVEMENT); }
     ribbon(pts, r.w, 0.25 + (r.w > 10 ? 0.1 : 0), pos, idx);
+    paint(ASPHALT[r.k] ?? (r.k === "residential" || r.k === "service" || r.k === "unclassified" ? MINOR : MID));
     if (r.w >= 9) ribbon(pts, 0.35, 0.45, lpos, lidx);
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const roads = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#3a3b3e", roughness: 0.92, side: THREE.DoubleSide }));
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const roads = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: THREE.DoubleSide }));
   roads.receiveShadow = true;
   const lg = new THREE.BufferGeometry();
   lg.setAttribute("position", new THREE.Float32BufferAttribute(lpos, 3)); lg.setIndex(lidx);
@@ -448,6 +462,7 @@ export function buildCity(data: CityData, profile: QualityProfile) {
   const clouds = buildClouds(profile.clouds);
   const stars = buildStars();
   group.add(buildLandscape(), buildParks(data), roads, lines, buildings, buildKICC(data), buildTrees(data, profile.traffic > 500 ? 1400 : profile.cityRadius ? 180 : 500), traffic.heads, traffic.tails, traffic.bodies, lights.points, clouds.group, stars, buildRoofDetail(roofs), buildStreetTrees(data, profile.traffic > 500 ? 2600 : profile.cityRadius ? 300 : 900));
+  group.add(buildDistricts());
   const parliament = buildParliamentTower(data);
   group.add(parliament.group);
 

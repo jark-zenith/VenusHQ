@@ -4,6 +4,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
+import { openPg } from "./pg/sync.mjs";
 
 const SCHEMA = `
 create table if not exists users (
@@ -69,13 +70,20 @@ create index if not exists idx_audit_at on audit_log(at);
 
 export const newId = () => randomBytes(12).toString("base64url");
 
-export function openDb(dataDir) {
+/** Opens Postgres/Supabase when DATABASE_URL is set, otherwise local SQLite (`data/venushq.db`). */
+export function openDb(dataDir, url = process.env.DATABASE_URL) {
+  if (url) return openPg(url);
+  return openSqlite(dataDir);
+}
+
+function openSqlite(dataDir) {
   const db = new DatabaseSync(dataDir ? join(dataDir, "venushq.db") : ":memory:");
   db.exec("pragma journal_mode = wal; pragma foreign_keys = on;");
   db.exec(SCHEMA);
   const cache = new Map();
   const prep = (sql) => { let s = cache.get(sql); if (!s) { s = db.prepare(sql); cache.set(sql, s); } return s; };
   return {
+    kind: "sqlite",
     raw: db,
     all: (sql, ...p) => prep(sql).all(...p),
     get: (sql, ...p) => prep(sql).get(...p),

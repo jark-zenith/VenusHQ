@@ -16,7 +16,8 @@ export function createApp(opts = {}) {
   store.data.files ??= {};
   const meetings = createMeetingService({ store, secret: cfg.secret, publicUrl: cfg.publicUrl, ttlDays: cfg.meetingTtlDays });
   const realtime = createRealtime({ meetings, store });
-  const db = openDb(cfg.persist === false ? null : cfg.dataDir);
+  // Tests (persist: false) use in-memory SQLite unless they pass databaseUrl explicitly.
+  const db = openDb(cfg.persist === false ? null : cfg.dataDir, cfg.persist === false ? cfg.databaseUrl || "" : process.env.DATABASE_URL);
   const platform = createPlatform({ db, store, meetings, realtime, cfg });
   const uploadDir = join(cfg.dataDir, "uploads");
   mkdirSync(uploadDir, { recursive: true });
@@ -131,8 +132,9 @@ export function createApp(opts = {}) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve("server/index.mjs")) {
-  const { server, store } = createApp();
+  const { server, store, db } = createApp();
   server.listen(config.port, () => console.log(`[VenusHQ] API + realtime on http://localhost:${config.port} (public URL ${config.publicUrl})`));
+  console.log(`[VenusHQ] Database: ${db.kind === "postgres" ? "Postgres (DATABASE_URL)" : "local SQLite in data/"}`);
   const stop = () => { store.flush(); process.exit(0); };
   if (!process.env.ANTHROPIC_API_KEY) console.log("[VenusHQ] Gemma: no ANTHROPIC_API_KEY set, using the offline guide.");
   process.on("SIGINT", stop); process.on("SIGTERM", stop);

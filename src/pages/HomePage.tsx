@@ -44,7 +44,7 @@ export default function HomePage() {
   const [prompt, setPrompt] = useState<{ poi: Poi; label: string } | null>(null);
   const [uber, setUber] = useState<UberState>({ phase: "idle" });
   const [nearCar, setNearCar] = useState(false);
-  const [pos, setPos] = useState({ x: 0, z: 0 });
+  const [pos, setPos] = useState({ x: 0, z: 0, yaw: 0 });
   const walkRef = useRef<WalkMode | null>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const [showLabels, setShowLabels] = useState(true);
@@ -111,7 +111,7 @@ export default function HomePage() {
       if (walkRef.current) return;
       const s = siteRef.current;
       walkRef.current = startWalkMode(stage, data, tower.group, personaFor(userRef.current), { locations: s?.locations ?? [], pedestrians: s?.city.pedestrians !== false, uber: s?.city.deonUber !== false }, {
-        onPrompt: setPrompt, onUber: setUber, onNearCar: setNearCar, onPosition: (x, z) => setPos({ x, z }),
+        onPrompt: setPrompt, onUber: setUber, onNearCar: setNearCar, onPosition: (x, z, yaw) => setPos({ x, z, yaw }),
       });
       setMode("walk");
       if (wantUber.current) { wantUber.current = false; setTimeout(() => walkRef.current?.callUber(), 600); }

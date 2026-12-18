@@ -5,6 +5,7 @@ import type { CityData } from "./CityScene";
 import { buildCollision, buildRoadGraph, createPavilion, createPedestrians, createPoiMarkers, createUber, createWalker, type Poi, type UberState, type RoadGraph } from "./explore";
 import type { Avatar } from "../../lib/prefs";
 import { brand } from "../../lib/brand";
+import { DISTRICTS } from "./districts";
 
 export interface WalkSiteInfo {
   locations: { id: string; name: string; kind: string; x: number; z: number; description: string }[];
@@ -39,7 +40,7 @@ export function startWalkMode(stage: Stage, data: CityData, tower: THREE.Object3
     { id: "billboard", name: "Venus billboard", kind: "billboard", x: billboard.x, z: billboard.z, description: "Services, website, announcements and @teravex.ai.", radius: 9 },
   ];
   const venusIds = new Set(venusPois.map((p) => p.id));
-  const pois: Poi[] = [...venusPois, ...site.locations.filter((l) => !venusIds.has(l.id)).map((l) => ({ ...l, radius: l.kind === "landmark" || l.kind === "park" ? 28 : 8 }))];
+  const pois: Poi[] = [...venusPois, ...site.locations.filter((l) => !venusIds.has(l.id)).map((l) => ({ ...l, radius: l.kind === "landmark" || l.kind === "park" ? 28 : 8 })), ...DISTRICTS.map((d) => ({ ...d }))];
   // Landmark POIs sit at building centres; move their trigger to the nearest walkable spot.
   for (const p of pois) if (collision.blocked(p.x, p.z, 0.5)) {
     for (let r = 4; r < 120; r += 4) {
@@ -113,7 +114,15 @@ export function startWalkMode(stage: Stage, data: CityData, tower: THREE.Object3
       uber.cancel();
     },
     cancelUber() { uber.cancel(); },
-    teleportTo(x: number, z: number) { walker.teleport(x, z); walker.snapCamera(); },
+    teleportTo(x: number, z: number) {
+      // land on the nearest open ground (not inside a building)
+      let tx = x, tz = z;
+      if (collision.blocked(x, z, 0.8)) outer: for (let r = 4; r < 200; r += 4) for (let a = 0; a < 16; a++) { const nx = x + Math.cos((a / 16) * Math.PI * 2) * r, nz = z + Math.sin((a / 16) * Math.PI * 2) * r; if (!collision.blocked(nx, nz, 0.8)) { tx = nx; tz = nz; break outer; } }
+      walker.teleport(tx, tz); walker.snapCamera();
+    },
+    roads: data.roads,
+    setView: walker.setView, zoom: walker.zoom, jump: walker.jump, wave: walker.wave,
+    get view() { return walker.view; },
     setEnabled(v: boolean) { walker.setEnabled(v); },
     setJoystick: walker.setJoystick, setRun: walker.setRun,
     dispose() {

@@ -162,6 +162,8 @@ select setval(pg_get_serial_sequence('audit_log','id'), coalesce((select max(id)
 
 ## 6. Point the server at Postgres
 
+> **Already implemented (December 2026):** `server/pg/` provides the Postgres backend with the same helper API. Install dependencies (`pg` is in package.json), set `DATABASE_URL` and restart. The server creates the tables and the RLS lockdown itself (`server/pg/schema.sql`), so steps 2 and 3 are optional when you use it. JSON columns are stored as `text` there. The notes below describe the later step of making the helpers fully async.
+
 Install the driver and add the connection string to the **server** `.env` only:
 
 ```bash

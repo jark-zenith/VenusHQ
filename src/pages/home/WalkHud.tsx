@@ -2,23 +2,26 @@ import { useEffect, useRef, useState } from "react";
 import type { Poi, UberState } from "../../three/city/explore";
 import { navigate } from "../../lib/router";
 import { useSite, type Billboard } from "../../lib/platform";
-import { GemmaChat } from "../../components/Gemma";
+import { MiniMap } from "./MiniMap";
 
 export interface HudApi {
   callUber: () => void; boardUber: () => void; rideTo: (p: { name: string; x: number; z: number }) => void; leaveUber: () => void; cancelUber: () => void;
   setJoystick: (x: number, y: number) => void; setRun: (v: boolean) => void; setEnabled: (v: boolean) => void; teleportTo: (x: number, z: number) => void;
   pois: Poi[];
+  roads: { p: number[]; w: number; k: string }[];
+  setView: (v: number) => void; zoom: (f: number) => void; jump: () => void; wave: () => void; readonly view: number;
 }
 
 const fmtDist = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`);
 const fmtEta = (s: number) => (s < 60 ? `${Math.max(1, Math.round(s))} s` : `${Math.round(s / 60)} min`);
 const dirName = (dx: number, dz: number) => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360 / 45) % 8];
 
-export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudApi; prompt: { poi: Poi; label: string } | null; uber: UberState; nearCar: boolean; pos: { x: number; z: number }; onExit: () => void }) {
+export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudApi; prompt: { poi: Poi; label: string } | null; uber: UberState; nearCar: boolean; pos: { x: number; z: number; yaw: number }; onExit: () => void }) {
   const site = useSite();
   const [card, setCard] = useState<Poi | null>(null);
   const [picking, setPicking] = useState(false);
-  const [gemma, setGemma] = useState(false);
+  const [view, setViewState] = useState(0);
+  const cycleView = () => { api.setView(api.view + 1); setViewState(api.view); };
   const [help, setHelp] = useState(true);
   const touch = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
   const uberEnabled = site?.city.deonUber !== false;
@@ -30,7 +33,7 @@ export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudA
     if (p.id === "venus-entrance") navigate("/reception");
     else if (p.id === "service-centre") navigate("/services");
     else if (p.id === "movie-shop") navigate("/movies");
-    else if (p.kind === "gemma") setGemma(true);
+    else if (p.kind === "gemma") navigate("/reception"); // Gemma greets visitors in person at the reception desk
     else setCard(p);
   };
   const interactRef = useRef(interact); interactRef.current = interact;
@@ -39,12 +42,13 @@ export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudA
       if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;
       if (e.key === "e" || e.key === "E" || e.key === "Enter") interactRef.current();
       if ((e.key === "u" || e.key === "U") && uberEnabled) api.callUber();
-      if (e.key === "Escape") { setCard(null); setGemma(false); }
+      if (e.key === "Escape") setCard(null);
+      if (e.key === "v" || e.key === "V") setTimeout(() => setViewState(api.view));
       if (e.key === "h" || e.key === "H") setHelp((h) => !h);
     };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
   }, [api, uberEnabled]);
-  useEffect(() => { api.setEnabled(!gemma && !picking); }, [gemma, picking, api]);
+  useEffect(() => { api.setEnabled(!picking); }, [picking, api]);
   useEffect(() => { const t = setTimeout(() => setHelp(false), 12000); return () => clearTimeout(t); }, []);
 
   const destinations = api.pois.filter((p) => p.kind !== "gemma" && p.id !== "billboard").map((p) => ({ ...p, d: Math.hypot(p.x - pos.x, p.z - pos.z) })).sort((a, b) => a.d - b.d);
@@ -52,21 +56,29 @@ export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudA
 
   return (
     <>
+      <MiniMap roads={api.roads} pois={api.pois} pos={pos} yaw={pos.yaw} onTravel={(x, z) => api.teleportTo(x, z)} className={touch ? "top-16 left-1/2 -translate-x-1/2 scale-75 origin-top" : "bottom-3 left-3"} />
       {/* top-left: mode + compass list */}
       <div className="pointer-events-none absolute left-3 top-16 z-20 max-w-[260px] space-y-2">
         <div className="panel pointer-events-auto p-3 text-xs">
           <p className="font-semibold text-paper">Exploring Nairobi on foot</p>
-          {help && <p className="mt-1 text-mist">{touch ? "Left thumb: move · drag right side: look · Run toggle below." : "WASD / arrows to move · Shift to run · drag to look · scroll to zoom · E to interact · U for Deon Uber · H hides help"}</p>}
+          {help && <p className="mt-1 text-mist">{touch ? "Left thumb: move · drag right side: look · Run toggle below." : "WASD / arrows to move · Shift run · Space jump · G wave · drag to look · scroll or +/− zoom · V camera view (close / street / aerial) · M city map · E interact · U Deon Uber · H hides help"}</p>}
           <ul className="mt-2 space-y-0.5 text-mist">{nearbyList.map((d) => <li key={d.id}>{d.name} · {fmtDist(d.d)} {dirName(d.x - pos.x, d.z - pos.z)}</li>)}</ul>
         </div>
       </div>
       <div className="absolute right-3 top-16 z-20 flex flex-col items-end gap-2">
-        <button className="btn-ghost !py-1.5 text-xs" onClick={onExit}>Aerial view</button>
+        <button className="btn-ghost !py-1.5 text-xs" onClick={onExit}>Leave walk mode</button>
+        <div className="panel flex items-center gap-1 p-1 text-xs">
+          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={cycleView} title="Camera view (V)">👁 {["Close", "Street", "Aerial"][view]}</button>
+          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={() => api.zoom(0.8)} aria-label="Zoom in">＋</button>
+          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={() => api.zoom(1.25)} aria-label="Zoom out">−</button>
+          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={() => api.wave()} title="Wave (G)">👋</button>
+          <button className="rounded px-2 py-1 hover:bg-white/10" onClick={() => api.jump()} title="Jump (Space)">⤒</button>
+        </div>
         {uberEnabled && uber.phase === "idle" && <button className="btn-primary !py-1.5 text-xs" onClick={() => api.callUber()}>🚗 Call Deon Uber</button>}
       </div>
 
       {/* interaction prompt */}
-      {(prompt || nearCar) && !card && !picking && !gemma && (
+      {(prompt || nearCar) && !card && !picking && (
         <button onClick={interact} className="panel fade-in absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 px-4 py-2.5 text-sm">
           <kbd className="grid h-7 w-7 place-items-center rounded-md border border-line bg-ink-3 text-xs font-bold">E</kbd>
           <span>{nearCar ? "Get into Deon Uber" : <>{prompt!.label} · <span className="text-mist">{prompt!.poi.name}</span></>}</span>
@@ -114,11 +126,6 @@ export function WalkHud({ api, prompt, uber, nearCar, pos, onExit }: { api: HudA
         </div>
       )}
 
-      {gemma && (
-        <div className="absolute inset-x-2 bottom-2 top-16 z-40 sm:inset-x-auto sm:right-3 sm:w-[380px]">
-          <div className="h-full overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-2xl"><GemmaChat place="Venus plaza, outside the tower" compact onClose={() => setGemma(false)} /></div>
-        </div>
-      )}
 
       {touch && !picking && <TouchControls api={api} />}
     </>
